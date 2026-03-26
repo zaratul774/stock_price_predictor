@@ -387,11 +387,12 @@ def plot_backtest(ticker: str, results: dict, df: pd.DataFrame):
 
     # ── Direction accuracy chart ──
     correct = preds["Actual_Direction"] == preds["Predicted_Direction"]
-    colors  = ["#4CAF50" if c else "#F44336" for c in correct]
-    ax2.bar(preds.index, correct.astype(int), color=colors, alpha=0.7, width=1)
+    colors = ["#4CAF50" if c else "#F44336" for c in correct]
+    heights = [1 if c else -1 for c in correct]
+    ax2.bar(preds.index, heights, color=colors, alpha=0.7, width=2)
     ax2.set_title("Direction Prediction — Green=Correct, Red=Wrong")
-    ax2.set_ylabel("Correct (1) / Wrong (0)")
-    ax2.set_ylim(-0.1, 1.1)
+    ax2.set_ylabel("Correct (+1) / Wrong (-1)")
+    ax2.set_ylim(-1.5, 1.5)
     ax2.grid(True, alpha=0.3)
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b '%y"))
 
